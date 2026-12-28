@@ -1,76 +1,154 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="ember">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Emberloft launcher</title>
-<meta name="description" content="Emberloft is a warm, simple launcher for Minecraft: Java Edition on macOS, now in development.">
+<title>Emberloft, a warm launcher and client for Minecraft</title>
+<meta name="description" content="Emberloft is a launcher for Minecraft: Java Edition on macOS with its own in-game menu: 94 modules, one-click profiles and six themes. Now in development.">
+<meta name="theme-color" content="#1a0f24">
+<meta property="og:title" content="Emberloft">
+<meta property="og:description" content="Press Right Shift. A warm launcher and in-game menu for Minecraft, in development for macOS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aldendizon29-del.github.io/emberloft/">
+<meta property="og:image" content="https://aldendizon29-del.github.io/emberloft/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
-<style>
-@font-face{font-family:Unbounded;src:url(unbounded.woff2);font-weight:700;font-display:swap}
-@font-face{font-family:Inter;src:url(inter.woff2);font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(inter-bold.woff2);font-weight:600;font-display:swap}
-:root{color-scheme:dark;--ink:#fdf6f0;--soft:#d6c6d3;--ember:#ffb35c}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:#1a0f24;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.name{font-family:Unbounded,Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
-h1{font-size:clamp(32px,4.6vw,52px)}h2{font-size:clamp(24px,3vw,34px)}h3{margin:0 0 4px;font-size:18px}
-p{margin:14px 0 0;color:var(--soft);max-width:62ch}
-a{color:var(--ember)}a:focus-visible{outline:3px solid var(--ember);outline-offset:4px;border-radius:6px}
-img{display:block;width:100%;height:auto}
-.in{max-width:1180px;margin:auto;padding-inline:max(5vw,18px)}
-.hero{min-height:min(92vh,820px);display:flex;flex-direction:column;background:linear-gradient(90deg,#1a0f24d9,#1a0f2466 48%,#1a0f2400 75%),linear-gradient(0deg,#1a0f24,#1a0f2400 30%),url(dusk.webp) 60% 50%/cover}
-.hero .in{width:100%}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:18px}
-nav img{width:40px}.name{font-size:18px;margin-right:auto}
-nav a{color:var(--ink);text-decoration:none;font-weight:600;padding-block:10px}nav a:hover{color:var(--ember)}
-.say{margin-block:auto;padding-block:48px 96px}.say h1{max-width:13em}.say p{max-width:32em;font-size:19px;color:var(--ink)}
-.state{display:inline-block;margin-top:26px;padding:12px 20px;border-radius:12px;background:linear-gradient(#ffb35c,#ff8a3d 55%,#ef5f28);color:#2d0f0a;font-weight:600}
-section{padding-block:clamp(44px,6vw,84px)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,60px);align-items:center}
-.flip{grid-template-columns:minmax(0,8fr) minmax(0,5fr)}
-.shot{border-radius:14px;box-shadow:0 24px 60px #0009}
-.plum{background:#2b1a38}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px;margin-top:32px}.facts p{margin:0}
-footer{background:#120919;padding-block:36px}footer p{margin:0 0 10px;font-size:15px}
-@media(max-width:800px){.two,.facts{grid-template-columns:minmax(0,1fr)}.flip>:first-child{order:2}}
-@media(max-width:480px){.hero{background:linear-gradient(#1a0f2499,#1a0f24a6 70%,#1a0f24),url(dusk.webp) 60% 50%/cover}.name{flex:0 0 calc(100% - 64px)}nav a{font-size:15px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero">
-  <nav class="in" aria-label="Main"><img src="logo.png" alt="" width="40" height="40"><span class="name">Emberloft</span><a href="#menu">In game</a><a href="#launcher">Launcher</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav>
-  <div class="in say">
-    <h1>A warm place to start Minecraft</h1>
-    <p>Emberloft is a launcher for Minecraft: Java Edition on macOS. Pick a version, add your mods, and play.</p>
-    <span class="state">In development, no download yet</span>
+<a class="skip" href="#modules">Skip to the content</a>
+
+<nav class="bar" aria-label="Main">
+  <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34">Emberloft</a>
+  <div class="links"><a href="#modules">Modules</a><a href="#profiles">Profiles</a><a href="#fps">FPS</a><a href="#launcher">Launcher</a><a href="#progress">Progress</a><a href="#questions">Questions</a></div>
+  <button class="btn small" data-open>Open the menu</button>
+</nav>
+
+<header class="game" id="top">
+  <div class="scenes" aria-hidden="true"><i class="dawn"></i><i class="dusk"></i><i class="night"></i></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="over" aria-hidden="true"><i class="warm"></i><i class="low"></i><i class="cross"></i></div>
+  <div class="hud" id="hud" aria-hidden="true"></div>
+  <div class="say">
+    <h1>Press <kbd>Right Shift</kbd></h1>
+    <p class="mouse">Go on, it works here too. You'll get a copy of the menu Emberloft adds to Minecraft. Switch things on and watch this screen change.</p>
+    <p class="touch">That's the key that opens Emberloft's menu in Minecraft. Here you can just tap the button and try a copy of it.</p>
+    <div class="row"><button class="btn" data-open>Open the menu</button><span class="soon">In development for macOS, no download yet</span></div>
   </div>
+  <p class="tip" aria-hidden="true">Drag the boxes. Hold C to zoom.</p>
 </header>
+
 <main>
-<section id="menu"><div class="in two">
-  <div><h2>Press Right Shift, change anything</h2><p>The in-game menu has 49 small helpers, from an FPS counter and armour display to zoom and a custom crosshair. Switch on the ones you like and drag them where you want them.</p><p>It works with Minecraft 26.4 and 26.4.1, and it's free.</p></div>
-  <img class="shot" src="menu.webp" width="1280" height="720" alt="The Emberloft menu in game, with cards for FPS, coordinates, compass and other modules">
-</div></section>
-<section class="plum" id="launcher"><div class="in two flip">
-  <img class="shot" src="mods.webp" width="1180" height="740" loading="lazy" alt="The Mods page in Emberloft, listing mods from Modrinth with Add buttons">
-  <div><h2>Mods, worlds and servers together</h2><p>Browse mods, resource packs and shaders from Modrinth without leaving the launcher. See who's online on your servers, back up your worlds, and find every folder in one place.</p></div>
-</div></section>
-<section><div class="in two">
-  <div><h2>Make it yours</h2><p>Most modules have their own settings. Pick the shape, colour and size of your crosshair and see it change as you go.</p></div>
-  <img class="shot" src="crosshair.webp" width="1280" height="720" loading="lazy" alt="Crosshair settings with shape, colour, size, gap and thickness">
-</div></section>
-<section class="plum" id="privacy"><div class="in">
-  <h2>Your account stays yours</h2>
-  <div class="facts">
-    <div><h3>Microsoft sign-in</h3><p>You sign in on Microsoft's own page in your browser. Emberloft never sees your password.</p></div>
-    <div><h3>Kept on your Mac</h3><p>Your sign-in is saved in the macOS Keychain, and signing out removes it. Emberloft has no servers that collect your data.</p></div>
-    <div><h3>You need to own Minecraft</h3><p>Emberloft checks that your account owns the game. Game files come straight from Mojang, and there is no offline or cracked mode.</p></div>
+<section id="modules">
+  <div class="in">
+    <div class="head"><h2>94 modules, and you pick which ones</h2>
+    <p>Every one is a small helper you can switch on or off. None of them aim, walk or see through walls for you.</p></div>
+    <label class="find"><span>Find a module</span><input id="find" type="search" placeholder="Try fire, chat or armour" autocomplete="off"></label>
+    <div id="all" class="all" aria-live="polite"></div>
   </div>
-</div></section>
-<section id="contact"><div class="in"><h2>Questions?</h2><p>Emberloft is made by one independent developer. <a href="https://github.com/aldendizon29-del/emberloft/issues">Send a message on GitHub</a>.</p></div></section>
+</section>
+
+<section id="profiles" class="deep">
+  <div class="in">
+    <div class="head"><h2>One click before every kind of game</h2>
+    <p>A profile switches the right modules on and the rest off. Six come ready, and you can save up to 12 of your own.</p></div>
+    <div class="profiles"><div id="picks" class="picks" role="group" aria-label="Profiles"></div><div id="pickout" class="pickout" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<section id="themes">
+  <div class="in">
+    <div class="head"><h2>Six themes. Pick one and this page wears it</h2>
+    <p>You can also change the menu's size, its corners, how see-through it is and what's behind it.</p></div>
+    <div id="swatches" class="swatches" role="group" aria-label="Themes"></div>
+  </div>
+</section>
+
+<section id="fps" class="deep">
+  <div class="in split">
+    <div><h2>Insane FPS</h2>
+      <p>One switch that sets Minecraft's video settings to the fastest ones, skips most particles and hides small things that are far away. Other players always stay visible.</p>
+      <p>Your own settings are saved first, and come back when you switch it off.</p>
+      <p>The game will look simpler, and how much faster it gets depends on your computer and where you're standing.</p></div>
+    <div class="trade">
+      <div><h3>What it gives up</h3><ul><li>How far you can see</li><li>Shadows under players and animals</li><li>Most smoke, sparks and dust</li><li>Dropped items and animals far away</li></ul></div>
+      <div><h3>What it never touches</h3><ul><li>Other players, at any distance</li><li>Anything you gave a name tag</li><li>Your saved settings</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="launcher">
+  <div class="in">
+    <div class="head"><h2>And a launcher to start it all from</h2>
+    <p>Emberloft downloads the game from Mojang, finds the right Java and adds Fabric, so you just pick a version.</p></div>
+    <div class="tabs" role="tablist" aria-label="Launcher pages" id="tabs"></div>
+    <figure class="window"><img id="page" src="app-home.webp" width="1770" height="1110" alt="" loading="lazy"><figcaption id="pagetext"></figcaption></figure>
+    <p class="note">These are real pictures of the launcher with made-up worlds and servers in it.</p>
+  </div>
+</section>
+
+<section id="shot" class="deep">
+  <div class="in split wide">
+    <figure class="window"><img src="menu.webp" width="1920" height="1080" loading="lazy" alt="The Emberloft menu open inside Minecraft 26.4.1, with module cards for coordinates, compass, ping and more"></figure>
+    <div><h2>The real one, in Minecraft 26.4.1</h2><p>The menu on this page is a copy made for the web. This is the actual thing, drawn in the game with sharp text at any screen size.</p></div>
+  </div>
+</section>
+
+<section id="progress">
+  <div class="in">
+    <div class="head"><h2>Where it's at</h2><p>Emberloft is made by one person and isn't finished. This is the honest list, from December 27, 2026.</p></div>
+    <div class="state">
+      <div><h3>Works</h3><ul><li>The in-game menu, profiles, themes and Insane FPS</li><li>Adding mods, resource packs and shaders from Modrinth</li><li>Installing and starting Minecraft, tested in demo mode</li><li>World backups, live server counts and folders</li></ul></div>
+      <div><h3>Still to test</h3><ul><li>The menu on more Minecraft versions</li><li>The menu together with speed mods like Sodium</li></ul></div>
+      <div><h3>Waiting</h3><ul><li>Mojang's approval for signing in with Microsoft. Nobody can play from Emberloft until that comes, so there's no download yet</li></ul></div>
+    </div>
+    <h3 class="vh">The menu, version by version</h3>
+    <div id="versions" class="versions"></div>
+    <p class="note"><b class="played">Lit</b> means it was tested inside the game. The others build, and are next to be tested.</p>
+  </div>
+</section>
+
+<section id="privacy" class="deep">
+  <div class="in">
+    <div class="head"><h2>Your account stays yours</h2></div>
+    <div class="facts">
+      <div><h3>Microsoft sign-in</h3><p>You sign in on Microsoft's own page in your browser. Emberloft never sees your password.</p></div>
+      <div><h3>Kept on your Mac</h3><p>Your sign-in is saved in the macOS Keychain, and signing out removes it. Emberloft has no servers that collect your data.</p></div>
+      <div><h3>You need to own Minecraft</h3><p>Emberloft checks that your account owns the game. Game files come straight from Mojang, and there is no offline or cracked mode.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="in ask">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>When can I download it?</summary><p>After Mojang approves the sign-in. There's no date, because that part isn't up to me.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, the in-game menu is free. Minecraft's rules don't allow selling mods.</p></details>
+      <details><summary>Will it get me banned?</summary><p>There are no cheats in it, but every server has its own rules, and some don't allow things like full bright or clear air. Check the rules of the server you play on, and switch off what it doesn't want.</p></details>
+      <details><summary>Does it work on 1.8.9?</summary><p>The in-game menu doesn't. It needs Minecraft 1.20 or newer.</p></details>
+      <details><summary>Is there a Windows version?</summary><p>Not now. Emberloft is made for macOS.</p></details>
+      <details><summary>Can I use my own mods with it?</summary><p>Yes. Add them from Modrinth inside the launcher, or put Fabric mods in the mods folder yourself.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="end">
+  <div class="in"><h2>Got an idea for module 95?</h2><p>Tell me what you'd want in your client.</p><a class="btn" href="https://github.com/aldendizon29-del/emberloft/issues">Send it on GitHub</a></div>
+</section>
 </main>
-<footer><div class="in"><p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p><p>Minecraft is a trademark of Microsoft. Mods shown belong to their own creators and are listed through Modrinth.</p></div></footer>
+
+<footer><div class="in"><p><b>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</b></p><p>Minecraft is a trademark of Microsoft. Mods shown belong to their own creators and are listed through Modrinth.</p><p><a href="#privacy">Privacy</a> <a href="#contact">Contact</a> <a href="#top">Back to the top</a></p></div></footer>
+
+<dialog id="menu" aria-label="Emberloft menu">
+  <div class="panel">
+    <aside><div class="mark"><img src="logo.png" alt="" width="30" height="30">Emberloft</div><div id="side" class="side"></div><button class="btn move" id="move">Move things around</button></aside>
+    <div class="body"><div class="top"><div><h2 id="title"></h2><p id="about"></p></div><input id="search" type="search" placeholder="Type to search" aria-label="Search modules" autocomplete="off"><button id="shut" aria-label="Close the menu">×</button></div><div id="cards"></div></div>
+  </div>
+</dialog>
+<noscript><style>#all::after{content:"Switch on JavaScript to see the module list and try the menu.";color:var(--soft)}[data-open]{display:none}</style></noscript>
+<script src="modules.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
