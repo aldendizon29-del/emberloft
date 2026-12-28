@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="ember">
+<html lang="en" data-theme="ember" data-sky="dusk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -17,11 +17,11 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#modules">Skip to the content</a>
+<a class="skip" href="#trailer">Skip to the content</a>
 
 <nav class="bar" aria-label="Main">
   <a class="brand" href="#top"><img src="logo.png" alt="" width="34" height="34">Emberloft</a>
-  <div class="links"><a href="#modules">Modules</a><a href="#profiles">Profiles</a><a href="#fps">FPS</a><a href="#launcher">Launcher</a><a href="#progress">Progress</a><a href="#questions">Questions</a></div>
+  <div class="links"><a href="#trailer">Trailer</a><a href="#modules">Modules</a><a href="#profiles">Profiles</a><a href="#fps">FPS</a><a href="#launcher">Launcher</a><a href="#progress">Progress</a><a href="#questions">Questions</a></div>
   <button class="btn small" data-open>Open the menu</button>
 </nav>
 
@@ -34,12 +34,19 @@
     <h1>Press <kbd>Right Shift</kbd></h1>
     <p class="mouse">Go on, it works here too. You'll get a copy of the menu Emberloft adds to Minecraft. Switch things on and watch this screen change.</p>
     <p class="touch">That's the key that opens Emberloft's menu in Minecraft. Here you can just tap the button and try a copy of it.</p>
-    <div class="row"><button class="btn" data-open>Open the menu</button><span class="soon">In development for macOS, no download yet</span></div>
+    <div class="row"><button class="btn" data-open>Open the menu</button><a class="btn ghost" href="#trailer" id="watch">Watch the trailer</a><span class="soon">In development for macOS, no download yet</span></div>
   </div>
   <p class="tip" aria-hidden="true">Drag the boxes. Hold C to zoom.</p>
 </header>
 
 <main>
+<section id="trailer" class="deep">
+  <div class="in">
+    <div class="head"><h2>See it in Minecraft</h2><p>One minute with the client. The launcher has <a href="#launcher-trailer">its own trailer</a> further down.</p></div>
+    <video class="film" controls playsinline preload="none" poster="client-trailer.webp" width="1920" height="1080" aria-label="Emberloft client trailer"><source src="client-trailer-small.mp4" type="video/mp4" media="(max-width: 800px)"><source src="client-trailer.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
 <section id="modules">
   <div class="in">
     <div class="head"><h2>94 modules, and you pick which ones</h2>
@@ -82,6 +89,8 @@
   <div class="in">
     <div class="head"><h2>And a launcher to start it all from</h2>
     <p>Emberloft downloads the game from Mojang, finds the right Java and adds Fabric, so you just pick a version.</p></div>
+    <div id="launcher-trailer"><video class="film" controls playsinline preload="none" poster="launcher-trailer.webp" width="1920" height="1080" aria-label="Emberloft launcher trailer"><source src="launcher-trailer-small.mp4" type="video/mp4" media="(max-width: 800px)"><source src="launcher-trailer.mp4" type="video/mp4"></video></div>
+    <h3 class="vh">Look around</h3>
     <div class="tabs" role="tablist" aria-label="Launcher pages" id="tabs"></div>
     <figure class="window"><img id="page" src="app-home.webp" width="1770" height="1110" alt="" loading="lazy"><figcaption id="pagetext"></figcaption></figure>
     <p class="note">These are real pictures of the launcher with made-up worlds and servers in it.</p>
@@ -97,10 +106,10 @@
 
 <section id="progress">
   <div class="in">
-    <div class="head"><h2>Where it's at</h2><p>Emberloft is made by one person and isn't finished. This is the honest list, from December 27, 2026.</p></div>
+    <div class="head"><h2>Where it's at</h2><p>Emberloft is made by one person and isn't finished. This is the honest list, from December 28, 2026.</p></div>
     <div class="state">
       <div><h3>Works</h3><ul><li>The in-game menu, profiles, themes and Insane FPS</li><li>Adding mods, resource packs and shaders from Modrinth</li><li>Installing and starting Minecraft, tested in demo mode</li><li>World backups, live server counts and folders</li></ul></div>
-      <div><h3>Still to test</h3><ul><li>The menu on more Minecraft versions</li><li>The menu together with speed mods like Sodium</li></ul></div>
+      <div><h3>Still to test</h3><ul><li>The menu on more Minecraft versions</li><li>More testing together with speed mods like Sodium</li></ul></div>
       <div><h3>Waiting</h3><ul><li>Mojang's approval for signing in with Microsoft. Nobody can play from Emberloft until that comes, so there's no download yet</li></ul></div>
     </div>
     <h3 class="vh">The menu, version by version</h3>

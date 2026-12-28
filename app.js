@@ -171,6 +171,15 @@ requestAnimationFrame(frame);
 addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; if (!calm && seen && e.pointerType === "mouse") { root.style.setProperty("--mx", (.5 - e.clientX / innerWidth) * 22 + "px"); root.style.setProperty("--my", (.5 - e.clientY / innerHeight) * 14 + "px"); } }, { passive: true });
 addEventListener("scroll", () => $(".bar").classList.toggle("on", scrollY > 40), { passive: true });
 
+// ---- Trailers: one at a time, and the button at the top starts the first
+const films = [...document.querySelectorAll("video")];
+films.forEach(f => f.addEventListener("play", () => films.forEach(o => o !== f && o.pause())));
+$("#watch").addEventListener("click", e => {
+  e.preventDefault(); const f = films[0], r = f.getBoundingClientRect();
+  scrollTo({ top: scrollY + r.top - Math.max(80, (innerHeight + 64 - r.height) / 2), behavior: calm ? "auto" : "smooth" });
+  f.focus({ preventScroll: true }); f.play().catch(() => {});
+});
+
 // ---- The lists further down
 function drawAll() {
   const wanted = $("#find").value.trim().toLowerCase();
